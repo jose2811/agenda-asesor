@@ -5,7 +5,7 @@
 //  2) Nunca se guarda una respuesta mala (error, página de "inicia sesión en el wifi", archivo cortado).
 //  3) Con copia guardada, si la red tarda más de 4 s se abre ya la copia (la red sigue en segundo plano y la actualiza).
 //  4) Los cachés se limpian SOLO con el prefijo de esta app (los repos de GitHub Pages comparten dominio).
-const CACHE_VERSION = 'v11';
+const CACHE_VERSION = 'v12';
 const PREFIX = 'agenda-asesor-';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];       // obligatorios: si alguno falla, no se instala
