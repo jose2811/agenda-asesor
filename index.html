@@ -226,7 +226,7 @@
   .hoy-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;}
   .hoy-chip{border:0;border-radius:12px;padding:8px 2px 7px;text-align:center;cursor:pointer;font-family:inherit;color:#fff;position:relative;}
   .hoy-chip b{display:block;font-family:'IBM Plex Mono',monospace;font-size:16px;line-height:1.1;}
-  .hoy-chip span{display:block;font-size:9px;letter-spacing:.02em;margin-top:3px;opacity:.92;text-transform:uppercase;}
+  .hoy-chip span{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;line-height:1.1;margin-top:4px;min-height:2.2em;opacity:.95;}
   .hoy-chip.ok{opacity:.55;} .hoy-chip .dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#fff;}
   .hoy-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:2px 2px 6px;}
   .atencion{border:1.5px solid #E8B4AF;background:#FFF6F4;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;}
@@ -249,8 +249,8 @@
   .section.pf .panel{border-top-left-radius:0;} .section.pl .panel{border-top-right-radius:0;}
   .section[data-key=fichas]{--c:#1E5FA8;--soft:#EEF4FB;} .section[data-key=mora17]{--c:#C97F2B;--soft:#FEF6EA;}
   .section[data-key=desembolso]{--c:#1F6F58;--soft:#EDF6F1;} .section[data-key=prospeccion]{--c:#6D4C9F;--soft:#F4F1FA;} .section[data-key=mora860]{--c:#B3261E;--soft:#FDF1F0;}
-  .hoy-strip{margin-bottom:0;gap:5px;align-items:end;}
-  .hoy-chip{transition:none;} .hoy-chip.sel{border-radius:12px 12px 0 0;padding-bottom:11px;margin-bottom:-2.5px;position:relative;z-index:2;opacity:1;}
+  .hoy-strip{margin-bottom:10px;gap:5px;align-items:end;}
+  .hoy-chip{transition:none;padding:10px 2px 9px;} .hoy-chip.sel{border-radius:12px 12px 0 0;padding-top:14px;margin-bottom:-12.5px;position:relative;z-index:2;opacity:1;}
   .hoy-chip:not(.sel){opacity:.8;} .hoy-chip.ok:not(.sel){opacity:.5;}
   .hoy-vacio{font-size:12px;color:var(--muted);text-align:center;padding:14px 0 18px;}
   .semana-nueva{background:#B3261E;color:#fff;border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.4;}
@@ -348,69 +348,8 @@
 
   <div class="brand-bar"><img src="data:image/png;base64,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" alt="Crediclub"></div>
 
-  <div class="masthead"><h1>Agenda Diaria del Asesor <span id="mastVersion" class="mast-ver">v3.24.0</span></h1><input type="date" id="fecha" class="masthead-date" style="display:none"><span id="fechaTxt" class="masthead-date" style="font-size:12px;font-weight:600;white-space:nowrap"></span></div>
+  <div class="masthead"><h1>Agenda Diaria del Asesor <span id="mastVersion" class="mast-ver">v3.24.1</span></h1><input type="date" id="fecha" class="masthead-date" style="display:none"><span id="fechaTxt" class="masthead-date" style="font-size:12px;font-weight:600;white-space:nowrap"></span></div>
   <p class="sub">Gestión a distancia — orden de prioridad acordado con gerencia</p>
-
-  <div class="help-wrap editor">
-    <div class="help-toggle" id="helpToggle">❓ Cómo usar esta agenda <span class="chev collapsed" id="helpChev">▾</span></div>
-    <div class="help-body hidden" id="helpBody">
-      <h4>Orden de prioridad (no se salta)</h4>
-      <p>Los 5 bloques van en este orden a propósito: primero prevenir viendo toda la <b>semana</b> completa (01), luego contener lo que ya se atrasó poco (02), después los clientes que generan ingreso (03), luego el cambaceo que alimenta al 03 (04), y solo si sobra tiempo, seguimiento a mora más vieja (05).</p>
-
-      <h4>El lunes se captura completo</h4>
-      <p>Lunes: anota tus compromisos 8-60 tal como los tengas en ese momento — ese bloque sigue avanzando solo día a día. Fichas de la semana y Mora de la semana pasada, en cambio, las puedes llenar completas desde el sábado o el lunes — no dependen del día que sea, ni se reinician entre semana.</p>
-
-      <h4>Fichas de la semana (01)</h4>
-      <p>Aquí anotas <b>todas</b> las fichas que vencen esta semana, de una sola vez — no hace falta esperar a que llegue el día. Por cada una: nombre, <b>fecha de pago</b> y un estatus obligatorio: <b>Pagada</b>, <b>En tiempo</b>, <b>Pago parcial</b> o <b>Complicada</b>.<br>
-      <b>Pago parcial y Complicada piden evidencia</b> (foto + coordenadas) — un pago parcial no cuenta como cerrada para el porcentaje, pero tampoco se ve tan alarmante como "no pagada", porque sí hubo avance. Anota en el comentario cuánto recibió y cuándo cae el resto.<br>
-      <b>Nunca cambia de bloque.</b> Se queda aquí toda la semana — no se traslada a Mora ni a ningún otro lado.<br>
-      <b>Si la fecha de pago ya pasó y sigue sin estar "Pagada"</b>, se marca sola como <b>no pagada</b> (en rojo) — nadie tiene que marcarlo a mano, es automático con solo comparar la fecha contra hoy. <b>Si seguía en "En tiempo", también sube sola a "Complicada"</b> — así exige foto + coordenadas igual que cualquier Complicada, con una nota automática en el comentario para que quede claro que no fue el asesor quien la cambió. Una vez vencida, "En tiempo" deja de estar disponible como opción — solo Pagada o Complicada tienen sentido a esas alturas.<br>
-      <b>Las pagadas se tachan</b> y se agrupan aparte, abajo, para que no hagan bulto — pero siguen contando para el porcentaje.<br>
-      Arriba del bloque hay un contador: <b>X acumuladas · X cerradas · X%</b> — el porcentaje es pagadas entre (pagadas + no pagadas); las que aún no llega su fecha no cuentan para ese número.<br>
-      El cuadro de captura está colapsado por default (toca "+ Agregar ficha de la semana" para abrirlo) — así no estorba mientras solo estás dando seguimiento.<br>
-      <b>Si la marcas "Complicada"</b>, se habilita registrar visita presencial (foto + ubicación) — es probable que no cierre, así que toca ir a buscarla.</p>
-
-      <h4>Mora de la semana pasada (02)</h4>
-      <p>Aquí van las cuentas de 1-7 días que <b>no se cerraron la semana pasada</b> — captúralas el sábado o el lunes, con nombre y los días de atraso que traigan en ese momento. Los días avanzan solos por dentro (sin que tengas que tocar nada), comparando cuándo la capturaste contra hoy.<br>
-      <b>Si llega a 8 días, no desaparece de aquí</b> — se sigue mostrando en esta cintilla, marcada "también en 8-60", Y ADEMÁS aparece en Seguimiento 8-60. Es la misma cuenta real en los dos lugares: si la actualizas desde cualquiera de los dos, se refleja en ambos. Así nadie deja de darle seguimiento solo porque ya cumplió una semana de atraso.<br>
-      <b>Requiere evidencia</b> (foto + coordenadas) mientras no esté pagada — igual que siempre, sin importar si ya cruzó los 8 días. Esa misma evidencia se comparte con Seguimiento 8-60, porque es la misma cuenta real en los dos lugares. <b>Puedes registrar una visita nueva cada día</b> — el botón nunca desaparece, así que si la visitas varios días seguidos hasta que cierre, quedan todas guardadas, no solo la primera.<br>
-      <b>Aviso reforzado:</b> el número de días se pinta ámbar al llegar a 6, y rojo al llegar a 7 — con un banner de alerta un día antes del salto, además del banner del mismo día.<br>
-      Arriba tienes tu propio anillo de cumplimiento, igual que en Fichas de la semana — % de cuentas ya cerradas contra el total que capturaste.</p>
-
-      <h4>Seguimiento y compromisos 8-60 (05)</h4>
-      <p>Mezcla dos cosas: lo que captures aquí directo (mora vieja de verdad, o compromisos que ya traías) — eso sí avanza de días automático, día a día — y las cuentas de "Mora de la semana pasada" que ya cruzaron los 8 días, mostradas tal cual, sin copiarlas. Desde aquí no se puede borrar una cuenta prestada de la otra cintilla — eso se hace desde su casa, en el bloque 02.<br>
-      <b>Requiere evidencia</b> (foto + coordenadas) mientras no esté pagada — igual que Mora de la semana pasada. En las cuentas prestadas es la misma evidencia de siempre (misma cuenta real); en lo que captures directo aquí, es nueva.</p>
-
-      <h4>Clientes a desembolsar (03)</h4>
-      <p>Aquí van los prospectos reales que sí pueden generar un desembolso: <b>Nuevo</b>, <b>Renovación</b>, <b>LNR</b> (Liquidado No Renovado — clientes que ya terminaron su crédito y no renovaron, se les vuelve a buscar) y <b>Lead Digital</b>. Viven en una sola lista que dura toda la semana (no se pierden aunque cambies de día), hasta que uses "Borrar días anteriores".<br>
-      Su estatus: Pendiente → Enviado a análisis → Desembolsado / Rechazado.<br>
-      <b>Ojo con Lead Digital:</b> si lo dejas en "Pendiente", solo cuenta para tu meta si le escribes un comentario (prueba de que sí le diste seguimiento).<br>
-      <b>Si un cliente lleva 2 días o más sin que nadie le cambie el estatus</b>, aparece "⚠ X días sin actualizar" — tanto en su tarjeta como en el reporte, para detectar seguimientos abandonados sin tener que revisar cuenta por cuenta.<br>
-      <b>Solo se puede borrar el mismo día que lo capturas</b> — al día siguiente ya queda fijo (🔒) y solo se resuelve cambiando su estatus, para que ningún compromiso se "desaparezca" a mitad de semana.</p>
-
-      <h4>Prospección y cambaceo (04)</h4>
-      <p>Solo <b>Zona</b>: nombre de la zona + hora. <b>Ahora vive toda la semana</b>, igual que Fichas/Mora17/Desembolsos — no se borra al cambiar de día, solo con "Borrar días anteriores" al iniciar la siguiente semana.<br>
-      <b>Evidencia en dos pasos:</b> el estatus ya no se elige a mano: queda <b>Pendiente</b> al capturar, <b>En promoción</b> al iniciar y <b>Realizada</b> sólo cuando finalizas. Una promoción con evidencia ya no se puede borrar. El botón pide primero <b>🚶 Iniciar promoción</b> (foto + coordenadas + hora) y, al terminar el recorrido, <b>🏁 Finalizar promoción</b> (otra foto + coordenadas + hora). Con los dos puntos, la agenda calcula cuánto tiempo real estuviste en promoción y qué tan lejos te moviste entre el inicio y el fin.<br>
-      <b>Es un sistema de confianza</b> (se puede engañar si alguien quiere) — la agenda no redacta un veredicto, solo resalta minutos y metros entre inicio y fin, con un color según qué tan poco se movió: <b>🟢 500m o más</b>, <b>🟠 entre 300 y 500m</b> (revisar con contexto — puede ser una zona compacta), <b>🔴 menos de 300m</b>, o si el cierre llega en menos de 3 minutos después del inicio. La distancia es en línea recta (no la ruta real caminada, así que puede no reflejar bien zonas con calles muy curveadas), y cada registro trae un enlace <b>🗺️ Ver ruta en el mapa</b> para verlo con tus propios ojos antes de decidir. El criterio final siempre es tuyo o del gerente.<br>
-      También hay un <b>Resumen de cambaceo de la semana</b> (en pantalla, PDF y WhatsApp) con todas las promociones completas juntas, para revisar de un vistazo sin abrir cuenta por cuenta.<br>
-      Aquí es donde se originan los prospectos que después capturas con nombre en el bloque 03.</p>
-
-      <h4>Evidencia — nomenclatura en los reportes</h4>
-      <p>Vas a ver una etiqueta como <b>CF·CC</b> (con foto, con coordenadas) o <b>SF·SC</b> (sin foto, sin coordenadas) junto a cualquier cuenta que necesite evidencia — en rojo si falta algo, en verde si ya está completa.</p>
-
-      <h4>Carga del día</h4>
-      <p>Arriba del resumen (pantalla, PDF y WhatsApp) aparece cuántas cuentas traes en gestión (fichas + mora + seguimiento) y cuántas <b>zonas de cambaceo</b> tienes hoy. Si son menos de 2 zonas, sale en rojo <b>"Agenda ligera en prospección"</b> — es la señal para meterle más horas de promoción ese día. También avisa si traes clientes a desembolsar sin actualizar hace 2+ días.</p>
-
-      <h4>Metas de la semana</h4>
-      <p>10 prospectos enviados a análisis (Nuevo + LNR + Lead Digital) y 2 desembolsos nuevos — panel colapsable al fondo. Las renovaciones se trabajan aparte, sin número fijo.</p>
-
-      <h4>Enviar tu avance al gerente</h4>
-      <p>Si es poco, manda una <b>captura de pantalla</b> del resumen ("Ver resumen para enviar"). Si es mucho y no cabe en una imagen, usa <b>"Descargar PDF"</b> y manda el archivo. También existe <b>"Copiar como texto"</b>, por si prefieres pegarlo directo en el chat sin imagen ni archivo.</p>
-
-      <h4>Guarda el archivo una sola vez</h4>
-      <p>La primera vez que recibas este archivo por WhatsApp, guárdalo en tu celular (Descargas, o Archivos en iPhone) y ábrelo siempre desde ahí. Si lo vuelves a tocar directo desde WhatsApp, tu información guardada puede no aparecer.</p>
-    </div>
-  </div>
 
   <div class="config editor">
     <div class="cfg-line">
@@ -482,14 +421,75 @@
     <button class="btn btn-secondary back-edit" id="btnBack">Volver a editar</button>
   </div>
 
+  <div class="help-wrap editor">
+    <div class="help-toggle" id="helpToggle">❓ Cómo usar esta agenda <span class="chev collapsed" id="helpChev">▾</span></div>
+    <div class="help-body hidden" id="helpBody">
+      <h4>Orden de prioridad (no se salta)</h4>
+      <p>Los 5 bloques van en este orden a propósito: primero prevenir viendo toda la <b>semana</b> completa (01), luego contener lo que ya se atrasó poco (02), después los clientes que generan ingreso (03), luego el cambaceo que alimenta al 03 (04), y solo si sobra tiempo, seguimiento a mora más vieja (05).</p>
+
+      <h4>El lunes se captura completo</h4>
+      <p>Lunes: anota tus compromisos 8-60 tal como los tengas en ese momento — ese bloque sigue avanzando solo día a día. Fichas de la semana y Mora de la semana pasada, en cambio, las puedes llenar completas desde el sábado o el lunes — no dependen del día que sea, ni se reinician entre semana.</p>
+
+      <h4>Fichas de la semana (01)</h4>
+      <p>Aquí anotas <b>todas</b> las fichas que vencen esta semana, de una sola vez — no hace falta esperar a que llegue el día. Por cada una: nombre, <b>fecha de pago</b> y un estatus obligatorio: <b>Pagada</b>, <b>En tiempo</b>, <b>Pago parcial</b> o <b>Complicada</b>.<br>
+      <b>Pago parcial y Complicada piden evidencia</b> (foto + coordenadas) — un pago parcial no cuenta como cerrada para el porcentaje, pero tampoco se ve tan alarmante como "no pagada", porque sí hubo avance. Anota en el comentario cuánto recibió y cuándo cae el resto.<br>
+      <b>Nunca cambia de bloque.</b> Se queda aquí toda la semana — no se traslada a Mora ni a ningún otro lado.<br>
+      <b>Si la fecha de pago ya pasó y sigue sin estar "Pagada"</b>, se marca sola como <b>no pagada</b> (en rojo) — nadie tiene que marcarlo a mano, es automático con solo comparar la fecha contra hoy. <b>Si seguía en "En tiempo", también sube sola a "Complicada"</b> — así exige foto + coordenadas igual que cualquier Complicada, con una nota automática en el comentario para que quede claro que no fue el asesor quien la cambió. Una vez vencida, "En tiempo" deja de estar disponible como opción — solo Pagada o Complicada tienen sentido a esas alturas.<br>
+      <b>Las pagadas se tachan</b> y se agrupan aparte, abajo, para que no hagan bulto — pero siguen contando para el porcentaje.<br>
+      Arriba del bloque hay un contador: <b>X acumuladas · X cerradas · X%</b> — el porcentaje es pagadas entre (pagadas + no pagadas); las que aún no llega su fecha no cuentan para ese número.<br>
+      El cuadro de captura está colapsado por default (toca "+ Agregar ficha de la semana" para abrirlo) — así no estorba mientras solo estás dando seguimiento.<br>
+      <b>Si la marcas "Complicada"</b>, se habilita registrar visita presencial (foto + ubicación) — es probable que no cierre, así que toca ir a buscarla.</p>
+
+      <h4>Mora de la semana pasada (02)</h4>
+      <p>Aquí van las cuentas de 1-7 días que <b>no se cerraron la semana pasada</b> — captúralas el sábado o el lunes, con nombre y los días de atraso que traigan en ese momento. Los días avanzan solos por dentro (sin que tengas que tocar nada), comparando cuándo la capturaste contra hoy.<br>
+      <b>Si llega a 8 días, no desaparece de aquí</b> — se sigue mostrando en esta cintilla, marcada "también en 8-60", Y ADEMÁS aparece en Seguimiento 8-60. Es la misma cuenta real en los dos lugares: si la actualizas desde cualquiera de los dos, se refleja en ambos. Así nadie deja de darle seguimiento solo porque ya cumplió una semana de atraso.<br>
+      <b>Requiere evidencia</b> (foto + coordenadas) mientras no esté pagada — igual que siempre, sin importar si ya cruzó los 8 días. Esa misma evidencia se comparte con Seguimiento 8-60, porque es la misma cuenta real en los dos lugares. <b>Puedes registrar una visita nueva cada día</b> — el botón nunca desaparece, así que si la visitas varios días seguidos hasta que cierre, quedan todas guardadas, no solo la primera.<br>
+      <b>Aviso reforzado:</b> el número de días se pinta ámbar al llegar a 6, y rojo al llegar a 7 — con un banner de alerta un día antes del salto, además del banner del mismo día.<br>
+      Arriba tienes tu propio anillo de cumplimiento, igual que en Fichas de la semana — % de cuentas ya cerradas contra el total que capturaste.</p>
+
+      <h4>Seguimiento y compromisos 8-60 (05)</h4>
+      <p>Mezcla dos cosas: lo que captures aquí directo (mora vieja de verdad, o compromisos que ya traías) — eso sí avanza de días automático, día a día — y las cuentas de "Mora de la semana pasada" que ya cruzaron los 8 días, mostradas tal cual, sin copiarlas. Desde aquí no se puede borrar una cuenta prestada de la otra cintilla — eso se hace desde su casa, en el bloque 02.<br>
+      <b>Requiere evidencia</b> (foto + coordenadas) mientras no esté pagada — igual que Mora de la semana pasada. En las cuentas prestadas es la misma evidencia de siempre (misma cuenta real); en lo que captures directo aquí, es nueva.</p>
+
+      <h4>Clientes a desembolsar (03)</h4>
+      <p>Aquí van los prospectos reales que sí pueden generar un desembolso: <b>Nuevo</b>, <b>Renovación</b>, <b>LNR</b> (Liquidado No Renovado — clientes que ya terminaron su crédito y no renovaron, se les vuelve a buscar) y <b>Lead Digital</b>. Viven en una sola lista que dura toda la semana (no se pierden aunque cambies de día), hasta que uses "Borrar días anteriores".<br>
+      Su estatus: Pendiente → Enviado a análisis → Desembolsado / Rechazado.<br>
+      <b>Ojo con Lead Digital:</b> si lo dejas en "Pendiente", solo cuenta para tu meta si le escribes un comentario (prueba de que sí le diste seguimiento).<br>
+      <b>Si un cliente lleva 2 días o más sin que nadie le cambie el estatus</b>, aparece "⚠ X días sin actualizar" — tanto en su tarjeta como en el reporte, para detectar seguimientos abandonados sin tener que revisar cuenta por cuenta.<br>
+      <b>Solo se puede borrar el mismo día que lo capturas</b> — al día siguiente ya queda fijo (🔒) y solo se resuelve cambiando su estatus, para que ningún compromiso se "desaparezca" a mitad de semana.</p>
+
+      <h4>Prospección y cambaceo (04)</h4>
+      <p>Solo <b>Zona</b>: nombre de la zona + hora. <b>Ahora vive toda la semana</b>, igual que Fichas/Mora17/Desembolsos — no se borra al cambiar de día, solo con "Borrar días anteriores" al iniciar la siguiente semana.<br>
+      <b>Evidencia en dos pasos:</b> el estatus ya no se elige a mano: queda <b>Pendiente</b> al capturar, <b>En promoción</b> al iniciar y <b>Realizada</b> sólo cuando finalizas. Una promoción con evidencia ya no se puede borrar. El botón pide primero <b>🚶 Iniciar promoción</b> (foto + coordenadas + hora) y, al terminar el recorrido, <b>🏁 Finalizar promoción</b> (otra foto + coordenadas + hora). Con los dos puntos, la agenda calcula cuánto tiempo real estuviste en promoción y qué tan lejos te moviste entre el inicio y el fin.<br>
+      <b>Es un sistema de confianza</b> (se puede engañar si alguien quiere) — la agenda no redacta un veredicto, solo resalta minutos y metros entre inicio y fin, con un color según qué tan poco se movió: <b>🟢 500m o más</b>, <b>🟠 entre 300 y 500m</b> (revisar con contexto — puede ser una zona compacta), <b>🔴 menos de 300m</b>, o si el cierre llega en menos de 3 minutos después del inicio. La distancia es en línea recta (no la ruta real caminada, así que puede no reflejar bien zonas con calles muy curveadas), y cada registro trae un enlace <b>🗺️ Ver ruta en el mapa</b> para verlo con tus propios ojos antes de decidir. El criterio final siempre es tuyo o del gerente.<br>
+      También hay un <b>Resumen de cambaceo de la semana</b> (en pantalla, PDF y WhatsApp) con todas las promociones completas juntas, para revisar de un vistazo sin abrir cuenta por cuenta.<br>
+      Aquí es donde se originan los prospectos que después capturas con nombre en el bloque 03.</p>
+
+      <h4>Evidencia — nomenclatura en los reportes</h4>
+      <p>Vas a ver una etiqueta como <b>CF·CC</b> (con foto, con coordenadas) o <b>SF·SC</b> (sin foto, sin coordenadas) junto a cualquier cuenta que necesite evidencia — en rojo si falta algo, en verde si ya está completa.</p>
+
+      <h4>Carga del día</h4>
+      <p>Arriba del resumen (pantalla, PDF y WhatsApp) aparece cuántas cuentas traes en gestión (fichas + mora + seguimiento) y cuántas <b>zonas de cambaceo</b> tienes hoy. Si son menos de 2 zonas, sale en rojo <b>"Agenda ligera en prospección"</b> — es la señal para meterle más horas de promoción ese día. También avisa si traes clientes a desembolsar sin actualizar hace 2+ días.</p>
+
+      <h4>Metas de la semana</h4>
+      <p>10 prospectos enviados a análisis (Nuevo + LNR + Lead Digital) y 2 desembolsos nuevos — panel colapsable al fondo. Las renovaciones se trabajan aparte, sin número fijo.</p>
+
+      <h4>Enviar tu avance al gerente</h4>
+      <p>Si es poco, manda una <b>captura de pantalla</b> del resumen ("Ver resumen para enviar"). Si es mucho y no cabe en una imagen, usa <b>"Descargar PDF"</b> y manda el archivo. También existe <b>"Copiar como texto"</b>, por si prefieres pegarlo directo en el chat sin imagen ni archivo.</p>
+
+      <h4>Guarda el archivo una sola vez</h4>
+      <p>La primera vez que recibas este archivo por WhatsApp, guárdalo en tu celular (Descargas, o Archivos en iPhone) y ábrelo siempre desde ahí. Si lo vuelves a tocar directo desde WhatsApp, tu información guardada puede no aparecer.</p>
+    </div>
+  </div>
+
   <div class="bar-fija editor" id="barFija">
     <button class="btn btn-primary b-main" id="btnReport">Ver resumen para enviar</button>
-    <button class="btn btn-secondary b-sec" id="btnSim">💰 Simulador</button>
-    <button class="btn btn-danger b-sec" id="btnResetWeek">🧹 Borrar semana anterior</button>
+    <button class="btn b-sec" id="btnSim" style="background:#1F6F58;color:#fff;border:0">💰 Simulador</button>
+    <button class="btn b-sec" id="btnResetWeek" style="background:#B3261E;color:#fff;border:0">🧹 Borrar semana anterior</button>
     <button class="btn btn-secondary b-sec" id="btnCarry" style="display:none">Trasladar (demo)</button>
   </div>
 
-  <div class="footer editor">— created by <b>Joe Fdz !!</b> · <span id="footerVersion">v3.24.0</span> —</div>
+  <div class="footer editor">— created by <b>Joe Fdz !!</b> · <span id="footerVersion">v3.24.1</span> —</div>
 
 </div>
 <div class="toast" id="toast"></div>
@@ -527,7 +527,7 @@
 (function(){
   // Versión de la app — única fuente: se usa en el pie de página y en el PDF,
   // para que José pueda detectar desde el PDF si alguien tiene una agenda vieja.
-  const APP_VERSION = 'v3.24.0';
+  const APP_VERSION = 'v3.24.1';
   const SECTIONS = [
     {id:'s1', idx:'01', key:'fichas', type:'fichas', captureStatus:true, title:'Fichas de la semana', hint:'Anota todas las fichas que vencen esta semana, con su fecha de pago — no hace falta esperar a que llegue el día.', namePh:'Nombre del cliente'},
     {id:'s2', idx:'02', key:'mora17', type:'mora', title:'Mora de la semana pasada', hint:'Cuentas de 1-7 días que no se cerraron la semana pasada — captúralas el sábado o el lunes. Los días avanzan solos, sin importar qué día abras la agenda. Si llega a 8 días, se sigue mostrando aquí Y ADEMÁS aparece en Seguimiento 8-60 — es la misma cuenta, no desaparece de esta lista por haber avanzado.', namePh:'Nombre del cliente', detailPh:'Días de atraso (al capturar)', detailType:'number'},
@@ -1009,7 +1009,7 @@
   function renderOverall(){
     { const ft=document.getElementById('fechaTxt'); if(ft && localStorage.getItem('agenda:demo')!=='1') ft.textContent = fmtDateWithDay(fechaInput.value); }
     const COL = {fichas:'#1E5FA8', mora17:'#C97F2B', desembolso:'#1F6F58', prospeccion:'#6D4C9F', mora860:'#B3261E'};
-    const LAB = {fichas:'Fichas', mora17:'Mora 1-7', desembolso:'Desemb.', prospeccion:'Prospec.', mora860:'8-60'};
+    const LAB = {fichas:'Fichas semana', mora17:'Semana Anterior', desembolso:'Desemb.', prospeccion:'Prospec.', mora860:'Mora 8-60'};
     const chips = SECTIONS.map(sec=>{
       const c = counts(state, sec.key), pend = c.total - c.done;
       return `<button class="hoy-chip ${c.total>0 && pend===0?'ok':''} ${collapsedSections[sec.key]?'':'sel'}" style="background:${COL[sec.key]}" data-go="${sec.key}" type="button">${pend>0?'<i class="dot"></i>':''}<b>${c.done}/${c.total}</b><span>${LAB[sec.key]}</span></button>`;
@@ -3133,7 +3133,7 @@
 })();
 </script>
 
-<!-- ===== Modo demostración (v3.24.0): datos de muestra protegidos con clave. Toca 5 veces la versión del pie de página. ===== -->
+<!-- ===== Modo demostración (v3.24.1): datos de muestra protegidos con clave. Toca 5 veces la versión del pie de página. ===== -->
 <script>
 (function(){
   const HASH='de0f09a0', BK='demo:backup';
