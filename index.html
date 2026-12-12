@@ -209,6 +209,18 @@
   .report-head .meta{font-size:11.5px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
   .load-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:14px;font-size:11.5px;color:var(--ink);}
   .load-box.load-light{background:var(--danger-soft);border-color:var(--danger);color:var(--danger);}
+  .rp-head h2{font-size:15px;margin:0 0 2px;} .rp-meta{font-size:11px;color:var(--muted);margin-bottom:8px;}
+  .rp-toggle{display:flex;gap:6px;align-items:center;font-size:12px;margin:6px 0 4px;}
+  .rp-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--line);}
+  .rp-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;} .rp-k{border:1px solid var(--line);border-radius:8px;padding:7px 8px;} .rp-k b{display:block;font-family:'IBM Plex Mono',monospace;font-size:15px;} .rp-k span{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;}
+  .rp-at{font-size:12px;padding:3px 0;display:flex;gap:7px;align-items:flex-start;} .rp-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none;}
+  .rp-tab{width:100%;border-collapse:collapse;font-size:12px;} .rp-tab th,.rp-tab td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center;} .rp-tab td:first-child,.rp-tab th:first-child{text-align:left;} .rp-tab th{font-size:10px;color:var(--muted);text-transform:uppercase;}
+  .rp-dayh{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:12px 0 4px;} .rp-dayh span{color:var(--muted);font-size:10.5px;text-align:right;}
+  .rp-dayshort{font-size:11.5px;padding:4px 0;border-bottom:1px dashed var(--line);} .rp-subh{font-size:10.5px;font-weight:700;color:var(--muted);margin:12px 0 2px;text-transform:uppercase;}
+  .rp-tl{border-left:2px solid var(--line);margin-left:4px;padding-left:10px;} .rp-ev{position:relative;font-size:12px;padding:4px 0;} .rp-ev:before{content:'';position:absolute;left:-15px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--c);}
+  .rp-t{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);margin-right:5px;} .rp-tag{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:9px;margin-right:4px;}
+  .rp-sub{font-size:11px;color:var(--muted);margin-top:1px;} .rp-gap{font-size:10.5px;color:#8A5A00;padding:2px 0;} .rp-empty{font-size:11.5px;color:var(--muted);padding:3px 0;}
+  .rp-ph{display:block;max-width:110px;border-radius:6px;margin-top:4px;} .rp-sech{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;display:inline-block;margin:10px 0 4px;} .rp-row{font-size:12px;padding:3px 0 3px 4px;} .rp-note{font-size:10px;color:var(--muted);margin-top:14px;}
   .report-sec{margin-bottom:14px;}
   .report-sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:5px;display:inline-block;margin-bottom:6px;}
   .hist-note{font-size:10.5px;color:var(--muted);font-style:italic;margin:0 0 6px;}
@@ -302,7 +314,7 @@
 
   <div class="brand-bar"><img src="data:image/png;base64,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" alt="Crediclub"></div>
 
-  <div class="masthead"><h1>Agenda Diaria del Asesor <span id="mastVersion" class="mast-ver">v3.20.0</span></h1><input type="date" id="fecha" class="masthead-date"></div>
+  <div class="masthead"><h1>Agenda Diaria del Asesor <span id="mastVersion" class="mast-ver">v3.21.0</span></h1><input type="date" id="fecha" class="masthead-date"></div>
   <p class="sub">Gestión a distancia — orden de prioridad acordado con gerencia</p>
 
   <div class="help-wrap editor">
@@ -435,7 +447,7 @@
     <button class="btn btn-secondary back-edit" id="btnBack">Volver a editar</button>
   </div>
 
-  <div class="footer editor">— created by <b>Joe Fdz !!</b> · <span id="footerVersion">v3.20.0</span> —</div>
+  <div class="footer editor">— created by <b>Joe Fdz !!</b> · <span id="footerVersion">v3.21.0</span> —</div>
 
 </div>
 <div class="toast" id="toast"></div>
@@ -473,7 +485,7 @@
 (function(){
   // Versión de la app — única fuente: se usa en el pie de página y en el PDF,
   // para que José pueda detectar desde el PDF si alguien tiene una agenda vieja.
-  const APP_VERSION = 'v3.20.0';
+  const APP_VERSION = 'v3.21.0';
   const SECTIONS = [
     {id:'s1', idx:'01', key:'fichas', type:'fichas', captureStatus:true, title:'Fichas de la semana', hint:'Anota todas las fichas que vencen esta semana, con su fecha de pago — no hace falta esperar a que llegue el día.', namePh:'Nombre del cliente'},
     {id:'s2', idx:'02', key:'mora17', type:'mora', title:'Mora de la semana pasada', hint:'Cuentas de 1-7 días que no se cerraron la semana pasada — captúralas el sábado o el lunes. Los días avanzan solos, sin importar qué día abras la agenda. Si llega a 8 días, se sigue mostrando aquí Y ADEMÁS aparece en Seguimiento 8-60 — es la misma cuenta, no desaparece de esta lista por haber avanzado.', namePh:'Nombre del cliente', detailPh:'Días de atraso (al capturar)', detailType:'number'},
@@ -863,6 +875,18 @@
   function getLastActiveDate(){ return lsGet(LAST_ACTIVE_KEY); }
   function setLastActiveDate(dateStr){ lsSet(LAST_ACTIVE_KEY, dateStr); }
 
+  // ---------- Bitácora automática (v3.21): cada alta, cambio de estatus y nota queda con su hora ----------
+  // Una lista por día en 'agenda:bit:AAAA-MM-DD'. El asesor no hace nada extra: se registra sola al
+  // capturar. Las visitas NO se duplican aquí: ya traen fecha y hora en su evidenceLog.
+  const BIT_PREFIX = 'agenda:bit:';
+  function bitLoad(d){ try{ const a = JSON.parse(lsGet(BIT_PREFIX+d)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function bitLog(ev){
+    try{
+      const now = new Date(), d = todayStr(), arr = bitLoad(d);
+      arr.push(Object.assign({h: String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'), ts: now.toISOString()}, ev));
+      lsSet(BIT_PREFIX+d, JSON.stringify(arr.slice(-600)));
+    }catch(e){ console.error('bitácora', e); }
+  }
   async function loadState(dateStr){
     const raw = lsGet(storageKey(dateStr));
     if(raw){
@@ -1219,7 +1243,7 @@
           // Visitas de antes de que la nota fuera obligatoria (versión anterior de la app)
           // se muestran igual, pero marcadas — para no confundir "no dijo nada" con
           // "la agenda todavía no le pedía nada".
-          events.push({ date: v.date, time: v.time, mins: timeToMinutes(v.time), sectionLabel, name: e.name, nota: v.nota || null, legacyNoNote: !v.nota, kind:'visita' });
+          events.push({ date: v.date, time: v.time, mins: timeToMinutes(v.time), sectionLabel, k: ({'Fichas de la semana':'fichas','Mora de la semana pasada':'mora17','Seguimiento 8-60':'mora860'})[sectionLabel], lat:v.lat, lng:v.lng, photo:v.photo, name: e.name, nota: v.nota || null, legacyNoNote: !v.nota, kind:'visita' });
         });
       });
     }
@@ -1244,7 +1268,7 @@
     weekZonas.forEach(e=>{
       if(e.tipo!=='Zona') return;
       getEvidenceLog(e).filter(v=>v.phase).forEach(v=>{
-        events.push({ date: v.date, time: v.time, mins: timeToMinutes(v.time), sectionLabel:'Prospección y cambaceo', name: e.name, nota: v.phase==='inicio'?'Inicio de promoción':'Fin de promoción', kind: v.phase });
+        events.push({ date: v.date, time: v.time, mins: timeToMinutes(v.time), sectionLabel:'Prospección y cambaceo', k:'prospeccion', name: e.name, nota: v.phase==='inicio'?'Inicio de promoción':'Fin de promoción', kind: v.phase });
       });
     });
     events.sort((a,b)=>{
@@ -1654,6 +1678,7 @@
           state.sections[key].push(newEntry);
           saveState();
         }
+        bitLog({k:key, n:name, e:'alta', a:(newEntry.status||''), tipo:tipo, det:(detail||'')});
         nameInput.value='';
         if(sec.captureStatus){ row.querySelector('[data-field="statusPick"]').value=''; } else { const di=row.querySelector('[data-field="detail"]'); if(di) di.value=''; }
         if(key==='fichas'){ row.querySelector('[data-field="fechaPago"]').value=''; const cq=row.querySelector('[data-field="cuota"]'); if(cq) cq.value=''; }
@@ -1679,6 +1704,7 @@
       });
       const sel = card.querySelector('[data-action="status"]');
       if(sel) sel.addEventListener('change', ev=>{
+        bitLog({k:key, n:arr[i].name, e:'estatus', de:arr[i].status, a:ev.target.value, nota:(arr[i].comment||'')});
         arr[i].status = ev.target.value;
         arr[i].statusTime = nowTime();
         arr[i].statusDate = fechaInput.value;
@@ -1686,8 +1712,13 @@
       });
       const com = card.querySelector('[data-action="comment"]');
       if(com){
+        let comPrev = com.value || '';
         com.addEventListener('input', ev=>{ arr[i].comment = ev.target.value; persist(); });
-        com.addEventListener('blur', ()=>{ renderSections(); renderOverall(); renderBanners(); refreshWeekly(); });
+        com.addEventListener('blur', ()=>{
+          const now = (arr[i] && arr[i].comment) || '';
+          if(now.trim() && now !== comPrev) bitLog({k:key, n:arr[i].name, e:'nota', x:now});
+          renderSections(); renderOverall(); renderBanners(); refreshWeekly();
+        });
       }
       const cuotaInput = card.querySelector('[data-action="cuota"]');
       if(cuotaInput){
@@ -2207,9 +2238,16 @@
     const hasWeeklyData = weekFichas.length>0 || weekMora17.length>0 || weekProspectos.length>0 || weekZonas.length>0 || weekApprovals.count>0;
     if(toDelete.length===0 && !includesToday && !hasWeeklyData){ toast('No hay nada guardado para borrar'); return; }
     if(toDelete.length>0 || hasWeeklyData){
+      // La limpieza borra el detalle de cada día: avisar si aún no se genera el PDF de esa semana.
+      const lastDay = toDelete.length ? toDelete[toDelete.length-1] : null;
+      const pdfLast = lsGet('agenda:pdfLast') || '';
+      if(lastDay && pdfLast < lastDay && confirm('Aún no has generado el PDF de la semana. ¿Quieres hacerlo antes de borrar?\n\nAceptar = ir al resumen para descargarlo.\nCancelar = seguir con el borrado.')){
+        repFull = true; toggleReport(true); return;
+      }
       const rangeText = toDelete.length>0 ? ` (del ${fmtDate(toDelete[0])} al ${fmtDate(toDelete[toDelete.length-1])}, ${toDelete.length} día(s))` : '';
       if(!confirm(`¿Borrar todo lo anterior a ${fmtDate(cutoff)}${rangeText}? Esto incluye las listas de Fichas de la semana, Mora de la semana pasada, Nuevo/Renovación/LNR/Lead Digital, Prospección y cambaceo (Zona) y reinicia el conteo de Approvals de la semana (la meta se conserva).`)) return;
       toDelete.forEach(d => lsDelete(storageKey(d)));
+      for(let q=localStorage.length-1;q>=0;q--){ const kk=localStorage.key(q); const mm=kk&&kk.match(/^agenda:bit:(\d{4}-\d{2}-\d{2})$/); if(mm && mm[1]<cutoff) lsDelete(kk); }
       lsDelete(PROSPECTOS_KEY);
       weekProspectos = [];
       lsDelete(FICHAS_KEY);
@@ -2307,105 +2345,178 @@
     if(sec.key==='mora17' || e.diasInicial!=null) return `${computeMoraDiasActual(e)} días`;
     return e.detail||'';
   }
+  // ======================= Informe v3.21: resumen + bitácora por día =======================
+  // Un solo armado de datos (buildWeekModel) alimenta la vista en pantalla y el PDF. Junta la
+  // bitácora automática (altas, estatus, notas), las visitas con foto/GPS y el inicio/fin de zona.
+  // Los días capturados antes de la bitácora se completan con el último estatus guardado.
+  let repFull = null; // null = automático: viernes, sábado y domingo = semana completa
+  function repIsFull(){
+    if(repFull!==null) return repFull;
+    const g = new Date(fechaInput.value+'T00:00:00').getDay();
+    return g===5 || g===6 || g===0;
+  }
+  const REP_TAG = {fichas:'Ficha', mora17:'Mora 1–7', desembolso:'Desembolso', prospeccion:'Prospección', mora860:'8–60'};
+  const REP_HEX = {fichas:['#E6F1FB','#0C447C','#1E5FA8'], mora17:['#FAEEDA','#633806','#C97F2B'], desembolso:['#EAF3DE','#27500A','#1F6F58'], prospeccion:['#EEEDFE','#3C3489','#6D4C9F'], mora860:['#FCEBEB','#791F1F','#B3261E']};
+  const REP_CLOSE = new Set(['pagada','pagado','desembolsado','realizado']);
+  const repHM = m => m==null||m<0 ? '·' : String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  function repLabel(k, v){
+    if(!v) return '';
+    const map = k==='fichas' ? fichasMap : k==='desembolso' ? prospMap : k==='prospeccion' ? zonaMap : moraMap;
+    return (map[v]||{}).l || v;
+  }
+  function repWeekEntries(){
+    const out = [];
+    [['fichas',weekFichas],['mora17',weekMora17],['desembolso',weekProspectos],['prospeccion',weekZonas]].forEach(([k,arr])=>arr.forEach(e=>out.push({k,e})));
+    const seen = new Set();
+    weekDatesUpTo(fechaInput.value).forEach(d=>{
+      const st = d===fechaInput.value ? state : (weekCache[d]||null);
+      if(!st || !st.sections || !st.sections.mora860) return;
+      st.sections.mora860.forEach(e=>{ const id=(e.name||'')+'|'+(e.originDate||''); if(seen.has(id)) return; seen.add(id); out.push({k:'mora860',e}); });
+    });
+    return out;
+  }
+  function buildWeekModel(){
+    const T = fechaInput.value, dates = weekDatesUpTo(T), ev = {};
+    dates.forEach(d=>{ ev[d] = []; });
+    // 1) bitácora automática
+    dates.forEach(d=> bitLoad(d).forEach(b=>{
+      ev[d].push({m: timeToMinutes(b.h), k:b.k, n:b.n, kind:b.e, de:b.de, a:b.a, x:b.x||'', tipo:b.tipo||'', nota:b.nota||''});
+    }));
+    // 2) visitas y zonas (ya traen fecha, hora, foto y GPS); conserva avisos de cruce de zona
+    computeWeekTimeline().forEach(t=>{
+      if(!ev[t.date]) return;
+      ev[t.date].push({m:t.mins, k:t.k, n:t.name, kind:t.kind==='visita'?'visita':t.kind, x:t.kind==='visita'?(t.nota||''):'', legacy:t.legacyNoNote, lat:t.lat, lng:t.lng, photo:t.photo, overlap:t.overlapZona||''});
+    });
+    // 3) días capturados antes de la bitácora: el último estatus guardado
+    repWeekEntries().forEach(({k,e})=>{
+      const d = e.statusDate;
+      if(d && ev[d] && e.statusTime && !(k==='prospeccion' && e.tipo==='Zona')){
+        const has = ev[d].some(x=>x.k===k && x.n===e.name && (x.kind==='estatus'||x.kind==='alta') && x.a===e.status);
+        if(!has) ev[d].push({m:timeToMinutes(e.statusTime), k, n:e.name, kind:'estatus', a:e.status, x:e.comment||'', synth:true, tipo:e.tipo||''});
+      }
+      const o = e.originDate;
+      if(o && ev[o] && !ev[o].some(x=>x.k===k && x.n===e.name)){
+        ev[o].push({m:-1, k, n:e.name, kind:'alta', a:e.status, tipo:e.tipo||'', synth:true});
+      }
+    });
+    const days = dates.map(d=>{
+      const L = ev[d].slice().sort((a,b)=>(a.m==null?-1:a.m)-(b.m==null?-1:b.m));
+      let prev = null;
+      L.forEach(x=>{ if(x.m!=null && x.m>=0){ if(prev!==null && x.m-prev>=TIMELINE_GAP_MIN) x.gapBefore = x.m-prev; prev = x.m; } });
+      const timed = L.filter(x=>x.m!=null && x.m>=0);
+      return {
+        date:d, events:L,
+        gestiones: L.filter(x=>x.kind==='estatus'||x.kind==='nota'||x.kind==='visita').length,
+        visitas: L.filter(x=>x.kind==='visita').length,
+        cierres: L.filter(x=>x.kind==='estatus' && REP_CLOSE.has(x.a)).length,
+        first: timed.length ? timed[0].m : null, last: timed.length ? timed[timed.length-1].m : null
+      };
+    });
+    // indicadores
+    const fs = computeFichaSemanaStats(), inc = computeIncentivoStats(), m17 = computeMora17Stats();
+    const pros = weekProspectos.filter(e=>!e.trasladado);
+    const des = {ok: pros.filter(e=>e.status==='desembolsado').length, rech: pros.filter(e=>e.status==='rechazado').length, ab: pros.filter(e=>e.status!=='desembolsado'&&e.status!=='rechazado').length};
+    const zonas = weekZonas.filter(e=>e.tipo==='Zona');
+    const c860 = counts(state,'mora860');
+    const kpis = [
+      {n:`${fs.pagadas} de ${fs.total}`, l:'Fichas cerradas'+(fs.acumuladas?` · ${fs.pct}%`:'')},
+      {n: inc.hasCuotas ? money0(inc.totalCuotas) : '—', l:'Cuotas de la semana'},
+      {n:`${m17.pagadas} de ${m17.total}`, l:'Mora 1–7 pagada'},
+      {n:`${des.ok} · ${des.rech} · ${des.ab}`, l:'Desembolsos · rechaz. · abiertos'},
+      {n:`${zonas.filter(e=>e.status==='realizado').length} de ${zonas.length}`, l:`Zonas · ${days.reduce((s,x)=>s+x.visitas,0)} visitas`},
+      {n:`${weekApprovals.count} de ${weekApprovals.goal}`, l:'Approvals'},
+      {n:`${c860.done} de ${c860.total}`, l:'Seguimiento 8–60'},
+    ];
+    // requiere atención
+    const att = [];
+    pros.forEach(e=>{ if(isStale(SECTION_BY_KEY.desembolso,e)) att.push({lvl:'red', k:'desembolso', txt:`${e.name} · ${e.tipo||'Desembolso'} · ${staleDays(e)} días sin actualizar`}); });
+    weekFichas.forEach(e=>{
+      const b = fichaBucket(e);
+      if(b==='nopagada') att.push({lvl:'red', k:'fichas', txt:`${e.name} · ficha no pagada (${e.fechaPago?fmtDate(e.fechaPago):'sin fecha'})`});
+      else if(b==='parcial') att.push({lvl:'amber', k:'fichas', txt:`${e.name} · pago parcial, sigue pendiente el resto`});
+    });
+    weekMora17.forEach(e=>{
+      if(e.status==='pagado') return;
+      const dd = computeMoraDiasActual(e);
+      if(dd===7) att.push({lvl:'amber', k:'mora17', txt:`${e.name} · 7 días de mora: mañana brinca a 8–60`});
+      else if(dd>=8) att.push({lvl:'amber', k:'mora17', txt:`${e.name} · mora ${dd} días, ya está en 8–60`});
+    });
+    const dl = computeDailyLoad();
+    if(dl.light) att.push({lvl:'amber', k:'prospeccion', txt:`Agenda ligera en prospección: menos de ${MIN_ZONAS_DIA} zonas hoy`});
+    att.sort((a,b)=>(a.lvl==='red'?0:1)-(b.lvl==='red'?0:1));
+    return {T, dates, days, kpis, att: att.slice(0,14)};
+  }
+  const money0 = n => '$'+Math.round(n).toLocaleString('es-MX');
+  function repEventText(x){
+    const lab = REP_TAG[x.k] || '';
+    if(x.kind==='alta') return {main:`${x.n} — agregada${x.a?' ('+repLabel(x.k,x.a)+')':''}${x.tipo&&x.tipo!=='Zona'?' · '+x.tipo:''}`, sub:''};
+    if(x.kind==='estatus') return {main:`${x.n} — ${x.de?repLabel(x.k,x.de)+' → ':''}${repLabel(x.k,x.a)}`, sub:x.x||x.nota||''};
+    if(x.kind==='nota') return {main:`${x.n} — nota`, sub:x.x};
+    if(x.kind==='visita') return {main:`${x.n} — visita`, sub:x.x||(x.legacy?'sin nota registrada (versión anterior de la agenda)':'')};
+    if(x.kind==='inicio') return {main:`${x.n} — inicio de promoción`, sub:''};
+    if(x.kind==='fin') return {main:`${x.n} — fin de promoción`, sub:''};
+    return {main:x.n||'', sub:''};
+  }
+  function repDayLine(d){
+    const bits = [(d.gestiones===1?'1 gestión':d.gestiones+' gestiones'), `${d.visitas} visita${d.visitas===1?'':'s'}`, `${d.cierres} cierre${d.cierres===1?'':'s'}`];
+    return bits.join(' · ') + (d.first!=null ? ` · ${repHM(d.first)}–${repHM(d.last)}` : '');
+  }
+  function repStateLine(sec, e){
+    const st = statusInfo(sec, e);
+    let extra = '';
+    if(sec.key==='fichas') extra = (e.fechaPago?' · vence '+fmtDate(e.fechaPago):'')+(e.cuota!=null?' · cuota '+money0(e.cuota):'');
+    else if(sec.key==='mora17' || sec.key==='mora860') extra = e.diasInicial!=null || sec.key==='mora17' ? ' · '+computeMoraDiasActual(e)+' días' : (e.detail?' · '+e.detail+' días':'');
+    else if(sec.key==='desembolso') extra = (e.tipo?' · '+e.tipo:'')+(isStale(sec,e)?' · '+staleDays(e)+' días sin actualizar':'');
+    else if(sec.key==='prospeccion'){ const z = zonaValidationLine(e); if(z) extra = ' · '+z.text; }
+    return {name:e.name, label:st.l, extra, comment:e.comment||''};
+  }
+
   function renderReport(){
-    const {done,total} = overallCounts(state);
-    const secHTML = SECTIONS.map((sec,idx)=>{
+    const M = buildWeekModel(), full = repIsFull(), T = M.T;
+    const esc = escapeHTML;
+    const weekTxt = `${fmtDate(M.dates[0])} al ${fmtDate(T)}`;
+    const dayBlock = (d, detailed)=>{
+      const head = `<div class="rp-dayh"><b>${esc(fmtDateWithDay(d.date))}</b><span>${repDayLine(d)}</span></div>`;
+      if(!detailed) return `<div class="rp-dayshort"><b>${esc(fmtDateWithDay(d.date))}</b> · ${repDayLine(d)}</div>`;
+      if(!d.events.length) return head+'<div class="rp-empty">Sin movimientos registrados.</div>';
+      return head+'<div class="rp-tl">'+d.events.map(x=>{
+        const h = REP_HEX[x.k]||['#eee','#333','#888'], t = repEventText(x);
+        const link = x.lat!=null && x.lng!=null ? ` <a href="https://www.google.com/maps?q=${x.lat},${x.lng}" target="_blank" rel="noopener">📍 mapa</a>` : '';
+        const photo = x.photo ? `<img class="rp-ph" src="${x.photo}" alt="Foto de la visita">` : '';
+        return `${x.gapBefore?`<div class="rp-gap">⚠ hueco de ${fmtDurationMin(x.gapBefore)} sin registrar nada</div>`:''}
+          <div class="rp-ev" style="--c:${h[2]}"><span class="rp-t">${repHM(x.m)}</span><span class="rp-tag" style="background:${h[0]};color:${h[1]}">${REP_TAG[x.k]||''}</span> ${esc(t.main)}${link}
+          ${t.sub?`<div class="rp-sub">${esc(t.sub)}</div>`:''}${x.overlap?`<div class="rp-gap">⚠ registrada durante promoción de zona "${esc(x.overlap)}" (en curso)</div>`:''}${photo}</div>`;
+      }).join('')+'</div>';
+    };
+    const lastDay = M.days[M.days.length-1];
+    const bit = full
+      ? M.days.map(d=>dayBlock(d,true)).join('')
+      : dayBlock(lastDay,true) + (M.days.length>1 ? '<div class="rp-subh">Días anteriores (versión corta)</div>'+M.days.slice(0,-1).reverse().map(d=>dayBlock(d,false)).join('') : '');
+    const estado = SECTIONS.map(sec=>{
       const list = entriesForReport(sec);
-      const lines = list.length ? list.map(e=>{
-        const st = statusInfo(sec, e);
-        const evTag = evidenceTag(sec, e);
-        const staleTag = isStale(sec, e) ? staleDays(e) : 0;
-        const isNoPagadaFicha = sec.key==='fichas' && fichaBucket(e)==='nopagada';
-        const isParcialFicha = sec.key==='fichas' && fichaBucket(e)==='parcial';
-        const movedTag = e.trasladado ? ' <span style="color:#5B6672">(trasladada)</span>' : '';
-        const evLog = getEvidenceLog(e);
-        const latestEv = evLog.length ? evLog[evLog.length-1] : null;
-        const isZonaSec = sec.key==='prospeccion';
-        const zline = isZonaSec ? zonaValidationLine(e) : null;
-        // Cada visita con su propia ubicación y nota — no solo la última. Así el gerente
-        // ve, por ejemplo, dónde estaba el asesor cuando dijeron "regreso a las 4pm" Y
-        // dónde estaba cuando volvió y no localizó al cliente: dos lugares, dos horas.
-        const visitBreakdownHTML = (!isZonaSec && evLog.length>0) ? `<div class="visit-notes">${evLog.map(v=>{
-          const mapUrl = v.lat!=null ? `https://www.google.com/maps?q=${v.lat},${v.lng}` : null;
-          const locHTML = mapUrl
-            ? `📍 <a href="${mapUrl}" target="_blank" rel="noopener">Ver ubicación</a> <span class="${locSource(v)==='manual'?'loc-manual':'loc-auto'}">${locSourceBadge(v)}</span>`
-            : (v.pastedCoords ? `📍 ${escapeHTML(v.pastedCoords)} <span class="loc-manual">✍️ manual (sin confirmar)</span>` : `<span class="loc-manual">sin ubicación</span>`);
-          return `<div class="visit-note-line"><b>${v.date?fmtDate(v.date):''}${v.time?' · '+v.time:''}</b>${v.nota?' — '+escapeHTML(v.nota):''}<br>${locHTML}</div>`;
-        }).join('')}</div>` : '';
-        return `<div class="report-line">
-          ${latestEv && latestEv.photo ? `<img class="report-thumb" src="${latestEv.photo}" alt="evidencia" data-action="zoom">` : ''}
-          <span class="rn">${escapeHTML(e.name)}${movedTag}</span>
-          <span class="rd">${escapeHTML(reportDetailText(sec,e))}${e.tipo?(' · '+escapeHTML(e.tipo)):''}</span>
-          <span class="rs" style="color:${statusColor(sec,e)}">${st.l}</span>
-          ${evTag?`<span class="ev-tag" style="color:${evTag.ok?'#2F7A4D':'#B3261E'}">${evTag.text}</span>`:''}
-          ${evLog.length>1?`<span class="ev-tag" style="color:#5B6672">(${evLog.length} registros)</span>`:''}
-          ${staleTag?`<span class="ev-tag" style="color:#B3261E">⚠ ${staleTag}d sin actualizar</span>`:''}
-          ${isNoPagadaFicha?`<span class="ev-tag" style="color:#B3261E">⚠ no pagada</span>`:''}
-          ${isParcialFicha?`<span class="ev-tag" style="color:#1E5FA8">◐ pago parcial</span>`:''}
-          ${e.statusTime?`<span class="rd">${formatStatusStamp(e)}</span>`:''}
-          ${e.comment ? `<span class="rc">${escapeHTML(e.comment)}</span>` : ''}
-          ${visitBreakdownHTML}
-          ${isZonaSec && latestEv && latestEv.lat!=null ? `<span class="rc">📍 <a href="https://www.google.com/maps?q=${latestEv.lat},${latestEv.lng}" target="_blank" rel="noopener">Ver ubicación</a> <span class="${locSource(latestEv)==='manual'?'loc-manual':'loc-auto'}">${locSourceBadge(latestEv)}</span></span>` : ''}
-          ${isZonaSec && latestEv && !latestEv.lat && latestEv.pastedCoords ? `<span class="rc">📍 ${escapeHTML(latestEv.pastedCoords)} <span class="loc-manual">✍️ manual (sin confirmar)</span></span>` : ''}
-          ${zline ? `<span class="rc" style="color:${zonaLevelColor(zline.level)};font-weight:700">${zonaLevelIcon(zline.level)} ${escapeHTML(zline.text)}</span>${zline.mapUrl?` <a class="rc" href="${zline.mapUrl}" target="_blank" rel="noopener">🗺️ ruta</a>`:''}${zline.hasManual?` <span class="loc-manual">✍️ incluye manual</span>`:''}` : ''}
-        </div>`;
-      }).join('') : `<div class="report-empty">Sin cuentas en este bloque.</div>`;
-      const c = { done: list.filter(e=>isDone(sec,e)).length, total: list.length };
-      const histNote = (sec.key==='desembolso' && isHistoricalView()) ? `<p class="hist-note">Nuevos capturados ese día — el estatus mostrado es el más reciente, no el que tenían ese día.</p>` : '';
-      const zonaSummaryHTML = (sec.key==='prospeccion' && !isHistoricalView()) ? (()=>{
-        const rows = computeZonaWeekSummary();
-        if(!rows.length) return '';
-        const rowsHTML = rows.map(r=>{
-          const parts = [];
-          if(r.elapsedMin!=null) parts.push(`${r.elapsedMin} min`);
-          if(r.dist!=null) parts.push(`${Math.round(r.dist)} m`);
-          return `<div class="report-line">
-            <span class="rn">${escapeHTML(r.name)}</span>
-            <span class="rd">${fmtDate(r.date)}</span>
-            <span class="rc" style="color:${zonaLevelColor(r.level)};font-weight:700">${zonaLevelIcon(r.level)} ${escapeHTML(parts.join(' · '))}</span>
-            ${r.mapUrl?`<a class="rc" href="${r.mapUrl}" target="_blank" rel="noopener">🗺️ Ver ruta</a>`:''}
-            ${r.hasManual?`<span class="rc loc-manual">✍️ incluye manual</span>`:''}
-          </div>`;
-        }).join('');
-        return `<div class="report-sec">
-          <span class="report-sec-title" style="background:#EFEAF7;color:#6D4AA3">Resumen de cambaceo de la semana</span>
-          <p class="hist-note">Distancia en línea recta (no la ruta real caminada) — es una referencia, no un veredicto.</p>
-          ${rowsHTML}
-        </div>`;
-      })() : '';
-      return `<div class="report-sec">
-        <span class="report-sec-title r${idx+1}">${sec.idx} · ${sec.title} — ${c.done}/${c.total}</span>
-        ${histNote}
-        ${lines}
-      </div>
-      ${zonaSummaryHTML}`;
+      if(!list.length) return '';
+      const h = REP_HEX[sec.key];
+      return `<div class="rp-secst"><div class="rp-sech" style="background:${h[0]};color:${h[1]}">${sec.idx} · ${esc(sec.title)} — ${list.filter(e=>isDone(sec,e)).length}/${list.length}</div>`
+        + list.map(e=>{ const r = repStateLine(sec,e); return `<div class="rp-row"><b>${esc(r.name)}</b> — ${esc(r.label)}${esc(r.extra)}${r.comment?`<div class="rp-sub">${esc(r.comment)}</div>`:''}</div>`; }).join('')+'</div>';
     }).join('');
-    $('#reportCard').innerHTML = `
-      <div class="report-head">
-        <h2>Agenda del asesor — ${fmtDate(fechaInput.value)}${isHistoricalView()?' · Vista histórica':''}</h2>
-        <div class="meta">${escapeHTML(state.asesor||'Asesor sin nombre')} · ${escapeHTML(state.sucursal||'Sucursal sin definir')}</div>
-      </div>
-      ${(()=>{ const dl = computeDailyLoad(); const fs = computeFichaSemanaStats(); return `
-      <div class="load-box ${(dl.light||dl.staleCount)?'load-light':''}">
-        <b>Carga del día</b> — ${dl.cobranzaTotal} cuenta(s) en gestión (fichas + mora + seguimiento) · ${dl.zonaCount} zona(s) de cambaceo
-        ${dl.light?`<br>⚠ Agenda ligera en prospección — menos de ${MIN_ZONAS_DIA} zonas programadas hoy.`:''}
-        ${dl.staleCount?`<br>⚠ ${dl.staleCount} prospecto(s) sin actualizar hace ${STALE_THRESHOLD_DAYS}+ días.`:''}
-        <br><b>Fichas de la semana:</b> ${fs.acumuladas} acumuladas · ${fs.pagadas} cerradas · <b>${fs.pct}%</b>${fs.pendientes?` · ${fs.pendientes} pendiente(s)`:''}
-      </div>`; })()}
-      ${secHTML}
-      <div class="report-summary">
-        <div class="box"><div class="n">${done}/${total}</div><div class="l">Trabajadas</div></div>
-        <div class="box"><div class="n">${total-done}</div><div class="l">Pendientes</div></div>
-        <div class="box"><div class="n">${total?Math.round(done/total*100):0}%</div><div class="l">Avance</div></div>
-      </div>
-      <div class="report-summary">
-        <div class="box"><div class="n">${weeklyGoals.prospectos}/10</div><div class="l">Prospectos semana</div></div>
-        <div class="box"><div class="n">${weeklyGoals.desembolsosNuevos}/2</div><div class="l">Desembolsos nuevos</div></div>
-        <div class="box"><div class="n">${weeklyGoals.renovDone}/${weeklyGoals.renovTotal}</div><div class="l">Renovaciones</div></div>
-      </div>
-      <div class="report-summary">
-        <div class="box"><div class="n">${weekApprovals.count}/${weekApprovals.goal}</div><div class="l">Approvals semana</div></div>
-      </div>`;
+    document.getElementById('reportCard').innerHTML = `
+      <div class="rp-head"><div><h2>${esc(state.asesor||'Asesor sin nombre')} · ${esc(state.sucursal||'Sucursal sin definir')}</h2>
+        <div class="rp-meta">Semana ${weekTxt}${isHistoricalView()?' · Vista histórica':''}</div></div></div>
+      <label class="rp-toggle"><input type="checkbox" id="rptFull" ${full?'checked':''}> Semana completa (todos los días con su detalle)</label>
+      <div class="rp-h">Resumen de la semana a la fecha</div>
+      <div class="rp-kpis">${M.kpis.map(k=>`<div class="rp-k"><b>${esc(k.n)}</b><span>${esc(k.l)}</span></div>`).join('')}</div>
+      <div class="rp-h">Requiere tu atención</div>
+      ${M.att.length?M.att.map(a=>`<div class="rp-at"><span class="rp-dot" style="background:${a.lvl==='red'?'#B3261E':'#C97F2B'}"></span>${esc(a.txt)}</div>`).join(''):'<div class="rp-empty">Nada urgente por ahora.</div>'}
+      <div class="rp-h">Actividad por día</div>
+      <table class="rp-tab"><tr><th></th><th>Gestiones</th><th>Visitas</th><th>Cierres</th></tr>
+        ${M.days.map(d=>`<tr><td>${esc(fmtDateWithDay(d.date))}</td><td>${d.gestiones}</td><td>${d.visitas}</td><td>${d.cierres}</td></tr>`).join('')}</table>
+      <div class="rp-h">Bitácora ${full?'de la semana':'del día'}</div>
+      ${bit}
+      <div class="rp-h">Estado de las cuentas</div>
+      ${estado || '<div class="rp-empty">Sin cuentas capturadas.</div>'}
+      <div class="rp-note">La bitácora se arma sola con lo que el asesor captura. Los movimientos anteriores a la versión 3.21 aparecen con su último estatus.</div>`;
+    const cb = document.getElementById('rptFull');
+    if(cb) cb.addEventListener('change', ()=>{ repFull = cb.checked; renderReport(); });
   }
   function toggleReport(show){
     document.getElementById('app').classList.toggle('report-mode', show);
@@ -2478,355 +2589,120 @@
   function downloadReportPDF(){
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({unit:'pt', format:'letter'});
-    const marginL = 40, marginR = 40, pageW = doc.internal.pageSize.getWidth(), pageH = doc.internal.pageSize.getHeight();
+    const mL = 40, mR = 40, pageW = doc.internal.pageSize.getWidth(), pageH = doc.internal.pageSize.getHeight(), W = pageW-mL-mR;
     let y = 40;
-    function checkBreak(h){ if(y+h > pageH-40){ doc.addPage(); y=40; } }
-    function wrapText(text, size, maxW){
-      doc.setFontSize(size);
-      return doc.splitTextToSize(text, maxW);
-    }
-    function pill(x, py, w, h, rgb, r){
-      doc.setFillColor(rgb[0],rgb[1],rgb[2]);
-      doc.roundedRect(x, py, w, h, r||6, r||6, 'F');
-    }
+    const M = buildWeekModel(), full = repIsFull();
+    const hex = h => [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+    const br = h => { if(y+h > pageH-44){ doc.addPage(); y=40; } };
+    const wrap = (t,size,w)=>{ doc.setFontSize(size); return doc.splitTextToSize(String(t||''), w); };
+    const fill = (x,py,w,h,rgb,r)=>{ doc.setFillColor(rgb[0],rgb[1],rgb[2]); doc.roundedRect(x,py,w,h,r||5,r||5,'F'); };
+    const ink = ()=>doc.setTextColor(28,43,57), mute = ()=>doc.setTextColor(90,100,110);
+    const clean = t => String(t||'').replace(/[\u2013\u2014]/g,'-').replace(/\u2192/g,'>').replace(/\u2026/g,'...').replace(/[^\x20-\x7E -ÿ]/g,'').replace(/\s+/g,' ').trim(); // jsPDF base: sin emojis
+    const h2 = t=>{ br(30); y+=6; doc.setFont(undefined,'bold'); doc.setFontSize(9.5); mute(); doc.text(t.toUpperCase(), mL, y); y+=4; doc.setDrawColor(218,221,214); doc.setLineWidth(.8); doc.line(mL,y,pageW-mR,y); y+=14; ink(); doc.setFont(undefined,'normal'); };
 
-    // ---------- Barra con logo ----------
-    const barH = 46;
-    pill(marginL, y, pageW-marginL-marginR, barH, [28,43,57], 8);
-    try{
-      const logoH = 26, logoW = logoH*(329/65);
-      doc.addImage('data:image/png;base64,'+PDF_LOGO_B64, 'PNG', marginL+(pageW-marginL-marginR-logoW)/2, y+(barH-logoH)/2, logoW, logoH);
-    }catch(err){ console.error(err); }
-    // Versión de la app, visible desde la primera línea del PDF — para poder
-    // detectar a simple vista si alguien está usando una agenda desactualizada.
-    doc.setFont(undefined,'normal'); doc.setFontSize(8.5); doc.setTextColor(255,255,255);
-    doc.text(APP_VERSION, pageW-marginR-8, y+13, {align:'right'});
-    y += barH + 22;
-
-    // ---------- Título ----------
-    doc.setTextColor(28,43,57);
+    // Encabezado
+    fill(mL,y,W,46,[28,43,57],8);
+    try{ const lh=26, lw=lh*(329/65); doc.addImage('data:image/png;base64,'+PDF_LOGO_B64,'PNG',mL+(W-lw)/2,y+10,lw,lh); }catch(e){}
+    doc.setFont(undefined,'normal'); doc.setFontSize(8.5); doc.setTextColor(255,255,255); doc.text(APP_VERSION, pageW-mR-8, y+13, {align:'right'});
+    y+=46+22; ink();
     doc.setFont(undefined,'bold'); doc.setFontSize(15);
-    doc.text(`Agenda del asesor — ${fmtDate(fechaInput.value)}${isHistoricalView()?' · Vista histórica':''}`, marginL, y); y+=18;
-    doc.setFont(undefined,'normal'); doc.setFontSize(10.5); doc.setTextColor(90,100,110);
-    doc.text(`${state.asesor||'Asesor sin nombre'}  ·  ${state.sucursal||'Sucursal sin definir'}`, marginL, y); y+=10;
-    doc.setDrawColor(28,43,57); doc.setLineWidth(1.2);
-    y+=8; doc.line(marginL,y,pageW-marginR,y); y+=18;
+    doc.text(`Agenda del asesor - ${fmtDate(M.T)}${isHistoricalView()?' · Vista histórica':''}`, mL, y); y+=17;
+    doc.setFont(undefined,'normal'); doc.setFontSize(10.5); mute();
+    doc.text(`${clean(state.asesor)||'Asesor sin nombre'}  ·  ${clean(state.sucursal)||'Sucursal sin definir'}  ·  Semana ${fmtDate(M.dates[0])} al ${fmtDate(M.T)}${full?'  ·  Semana completa':''}`, mL, y); y+=12;
+    doc.setDrawColor(28,43,57); doc.setLineWidth(1.2); doc.line(mL,y,pageW-mR,y); y+=16;
 
-    // ---------- Carga del día (caja de color) ----------
-    const dl = computeDailyLoad();
-    const warn = dl.light || dl.staleCount;
-    doc.setFontSize(9.5);
-    let loadLine = `Carga del día — ${dl.cobranzaTotal} cuenta(s) en gestión (fichas + mora + seguimiento) · ${dl.zonaCount} zona(s) de cambaceo`;
-    if(dl.light) loadLine += `\n[!] Agenda ligera en prospección — menos de ${MIN_ZONAS_DIA} zonas programadas hoy.`;
-    if(dl.staleCount) loadLine += `\n[!] ${dl.staleCount} prospecto(s) sin actualizar hace ${STALE_THRESHOLD_DAYS}+ días.`;
-    const loadLines = loadLine.split('\n').flatMap(l => doc.splitTextToSize(l, pageW-marginL-marginR-20));
-    const boxH = loadLines.length*12 + 14;
-    checkBreak(boxH+10);
-    const boxColor = warn ? [251,234,233] : [255,255,255];
-    const boxBorder = warn ? [179,38,30] : [218,221,214];
-    doc.setFillColor(boxColor[0],boxColor[1],boxColor[2]);
-    doc.setDrawColor(boxBorder[0],boxBorder[1],boxBorder[2]); doc.setLineWidth(1);
-    doc.roundedRect(marginL, y, pageW-marginL-marginR, boxH, 6, 6, 'FD');
-    doc.setTextColor(warn?179:28, warn?38:43, warn?30:57);
-    let ly = y+16;
-    loadLines.forEach((l,idx)=>{ doc.setFont(undefined, idx===0?'bold':'normal'); doc.text(l, marginL+10, ly); ly+=12; });
-    y += boxH + 12;
-    doc.setFont(undefined,'normal'); doc.setTextColor(28,43,57);
+    // Pagina 1: resumen para decidir
+    h2('Resumen de la semana a la fecha');
+    const cols = 4, gap = 6, bw = (W-gap*(cols-1))/cols;
+    M.kpis.forEach((k,i)=>{
+      const r = Math.floor(i/cols), c = i%cols, bx = mL+c*(bw+gap), by = y+r*50;
+      doc.setDrawColor(218,221,214); doc.setLineWidth(.8); doc.roundedRect(bx,by,bw,44,5,5,'S');
+      doc.setFont(undefined,'bold'); doc.setFontSize(13); ink(); doc.text(clean(k.n), bx+bw/2, by+19, {align:'center'});
+      doc.setFont(undefined,'normal'); doc.setFontSize(6.8); mute();
+      wrap(clean(k.l).toUpperCase(),6.8,bw-8).slice(0,2).forEach((l,j)=>doc.text(l, bx+bw/2, by+31+j*8, {align:'center'}));
+    });
+    y += Math.ceil(M.kpis.length/cols)*50+6;
 
-    // ---------- Approvals de la semana (mismo lugar y peso visual que en la app —
-    // arriba de la dona de Fichas, en verde sólido) ----------
-    checkBreak(64);
-    doc.setFillColor(31,111,92);
-    doc.roundedRect(marginL, y, pageW-marginL-marginR, 54, 8, 8, 'F');
-    doc.setTextColor(255,255,255); doc.setFont(undefined,'bold'); doc.setFontSize(12);
-    doc.text('Approvals de la semana', marginL+14, y+20);
-    doc.setFontSize(19);
-    doc.text(`${weekApprovals.count}/${weekApprovals.goal}`, marginL+14, y+42);
-    {
-      const barX = marginL+130, barW = (pageW-marginR)-barX-10, barY = y+34, barH = 7;
-      doc.setFillColor(58,140,120);
-      doc.roundedRect(barX, barY, barW, barH, 3.5, 3.5, 'F');
-      const pct = weekApprovals.goal>0 ? Math.max(0,Math.min(1, weekApprovals.count/weekApprovals.goal)) : 0;
-      if(pct>0){
-        doc.setFillColor(255,255,255);
-        doc.roundedRect(barX, barY, Math.max(barH, barW*pct), barH, 3.5, 3.5, 'F');
-      }
-      doc.setFont(undefined,'normal'); doc.setFontSize(8.5); doc.setTextColor(220,240,235);
-      doc.text(`${Math.round(pct*100)}% de la meta`, barX+barW, y+22, {align:'right'});
-    }
-    y += 54 + 14;
-    doc.setTextColor(28,43,57); doc.setFont(undefined,'normal'); doc.setFontSize(10);
-
-    // ---------- Anillo de Fichas de la semana (igual que el encabezado en vivo) ----------
-    const fsPdf = computeFichaSemanaStats();
-    checkBreak(70);
-    doc.setFillColor(28,43,57);
-    doc.roundedRect(marginL, y, pageW-marginL-marginR, 60, 8, 8, 'F');
-    const heroColor = fsPdf.acumuladas ? (fsPdf.pct>=80?[47,122,77]:fsPdf.pct>=50?[201,122,43]:[179,38,30]) : [120,132,145];
-    drawDonutPDF(doc, marginL+34, y+30, 22, fsPdf.acumuladas?fsPdf.pct:0, heroColor, 6);
-    doc.setTextColor(255,255,255); doc.setFont(undefined,'bold'); doc.setFontSize(13);
-    doc.text('Fichas de la semana', marginL+68, y+25);
-    doc.setFont(undefined,'normal'); doc.setFontSize(9.5); doc.setTextColor(202,220,252);
-    doc.text(`${fsPdf.acumuladas} acumuladas · ${fsPdf.pagadas} cerradas${fsPdf.pendientes?` · ${fsPdf.pendientes} pendiente(s)`:''}`, marginL+68, y+40);
-    y += 60 + 18;
-    doc.setTextColor(28,43,57); doc.setFont(undefined,'normal'); doc.setFontSize(10);
-
-    // ---------- Secciones ----------
-    const {done,total} = overallCounts(state);
-    SECTIONS.forEach(sec=>{
-      const list = entriesForReport(sec);
-      const c = { done: list.filter(e=>isDone(sec,e)).length, total: list.length };
-      const color = PDF_SECTION_COLOR[sec.key];
-      checkBreak(30);
-      pill(marginL, y, pageW-marginL-marginR, 22, color, 5);
-      doc.setTextColor(255,255,255); doc.setFont(undefined,'bold'); doc.setFontSize(10.5);
-      doc.text(`${sec.idx}   ${sec.title.toUpperCase()} — ${c.done}/${c.total}`, marginL+10, y+15);
-      y += 22 + 10;
-      doc.setTextColor(28,43,57);
-      if(sec.key==='mora17'){
-        const m17 = computeMora17Stats();
-        checkBreak(46);
-        const softM = PDF_SECTION_SOFT.mora17, colorM = PDF_SECTION_COLOR.mora17;
-        doc.setFillColor(softM[0],softM[1],softM[2]);
-        doc.setDrawColor(colorM[0],colorM[1],colorM[2]); doc.setLineWidth(1);
-        doc.roundedRect(marginL, y, pageW-marginL-marginR, 38, 6, 6, 'FD');
-        drawDonutPDF(doc, marginL+24, y+19, 15, m17.total?m17.pct:0, colorM, 4);
-        doc.setFontSize(9.5); doc.setTextColor(28,43,57);
-        doc.text(`${m17.total} cuenta(s) capturadas · ${m17.pagadas} cerradas${m17.activas?` · ${m17.activas} activa(s)`:''}`, marginL+46, y+23);
-        y += 38 + 10;
-      }
-      if(sec.key==='desembolso' && isHistoricalView()){
-        doc.setFontSize(8.5); doc.setTextColor(90,100,110); doc.setFont(undefined,'italic');
-        doc.text('Nuevos capturados ese día — el estatus mostrado es el más reciente.', marginL, y); y+=12;
-        doc.setFont(undefined,'normal'); doc.setFontSize(10); doc.setTextColor(28,43,57);
-      }
-      if(!list.length){
-        checkBreak(14); doc.setTextColor(120,120,120); doc.setFontSize(10);
-        doc.text('Sin cuentas en este bloque.', marginL, y); y+=16; doc.setTextColor(28,43,57);
-      } else {
-        const soft = PDF_SECTION_SOFT[sec.key];
-        list.forEach(e=>{
-          const st = statusInfo(sec, e);
-          const evTag = evidenceTag(sec, e);
-          const tagStr = evTag ? `  [${evTag.text}]` : '';
-          const movedTag = e.trasladado ? '  (trasladada)' : '';
-          const timeTag = e.statusTime ? '  ·  '+formatStatusStamp(e) : '';
-          const noPagadaTag = (sec.key==='fichas' && fichaBucket(e)==='nopagada') ? '  [NO PAGADA]' : (sec.key==='fichas' && fichaBucket(e)==='parcial') ? '  [PAGO PARCIAL]' : '';
-          const detailTxt = reportDetailText(sec,e);
-          const line1 = `${e.name}${movedTag}${detailTxt?'  —  '+detailTxt:''}${e.tipo?'  ('+e.tipo+')':''}   [${st.l}]${tagStr}${noPagadaTag}${timeTag}`;
-          checkBreak(16);
-          // franja de color a la izquierda, como en pantalla
-          doc.setFillColor(soft[0],soft[1],soft[2]);
-          doc.rect(marginL, y-9, pageW-marginL-marginR, 15, 'F');
-          doc.setFillColor(color[0],color[1],color[2]);
-          doc.rect(marginL, y-9, 2.5, 15, 'F');
-          doc.setFontSize(10);
-          if(evTag){
-            const [r,g,b] = evTag.ok ? [47,122,77] : [179,38,30];
-            const parts = line1.split(tagStr);
-            doc.setTextColor(28,43,57);
-            doc.text(parts[0], marginL+8, y);
-            const w0 = doc.getTextWidth(parts[0]);
-            doc.setTextColor(r,g,b);
-            doc.text(tagStr, marginL+8+w0, y);
-            doc.setTextColor(28,43,57);
-            doc.text(parts[1]||'', marginL+8+w0+doc.getTextWidth(tagStr), y);
-          } else {
-            doc.text(line1, marginL+8, y);
-          }
-          y+=15;
-          const staleTag = isStale(sec, e) ? staleDays(e) : 0;
-          if(staleTag){
-            doc.setFontSize(9); doc.setTextColor(179,38,30);
-            checkBreak(11); doc.text(`[!] ${staleTag} día(s) sin actualizar`, marginL+16, y); y+=11;
-            doc.setFontSize(10); doc.setTextColor(28,43,57);
-          }
-          if(e.comment){
-            doc.setFontSize(9); doc.setTextColor(90,100,110);
-            const lines = wrapText(e.comment, 9, pageW-marginL-marginR-18);
-            lines.forEach(l=>{ checkBreak(11); doc.text(l, marginL+16, y); y+=11; });
-            doc.setFontSize(10); doc.setTextColor(28,43,57);
-          }
-          const evLogPdf = getEvidenceLog(e);
-          const latestEvPdf = evLogPdf.length ? evLogPdf[evLogPdf.length-1] : null;
-          if(evLogPdf.length>0){
-            doc.setFontSize(9); doc.setTextColor(90,100,110);
-            checkBreak(11);
-            const fotosCountPdf = evLogPdf.filter(v=>v.photo).length;
-            const coordsCountPdf = evLogPdf.filter(v=>v.lat!=null).length;
-            doc.text(`${evLogPdf.length} registro(s) · ${fotosCountPdf} foto(s) · ${coordsCountPdf} coordenada(s):`, marginL+16, y); y+=11;
-            evLogPdf.forEach(v=>{
-              checkBreak(11);
-              const phaseLabel = v.phase ? (v.phase==='inicio'?'Inicio':'Fin') + ' — ' : '';
-              const dLabel = `${phaseLabel}${v.date?fmtDate(v.date):'?'}${v.time?' '+v.time:''}`;
-              if(v.lat!=null){
-                const srcTag = locSource(v)==='manual' ? ' [manual]' : ' [GPS auto]';
-                doc.setTextColor(locSource(v)==='manual' ? 179 : 44, locSource(v)==='manual' ? 38 : 74, locSource(v)==='manual' ? 30 : 114);
-                doc.textWithLink(`  ${dLabel} — Ver en mapa (${v.lat.toFixed(5)}, ${v.lng.toFixed(5)})${srcTag}`, marginL+20, y, {url:`https://www.google.com/maps?q=${v.lat},${v.lng}`});
-              } else if(v.pastedCoords){
-                doc.setTextColor(179,38,30);
-                doc.text(`  ${dLabel} — Coordenadas: ${v.pastedCoords} [manual, sin confirmar]`, marginL+20, y);
-              } else {
-                doc.setTextColor(179,38,30);
-                doc.text(`  ${dLabel} — sin coordenadas`, marginL+20, y);
-              }
-              y+=11;
-              if(v.nota){
-                doc.setFontSize(9); doc.setTextColor(28,43,57);
-                const notaLines = wrapText(`"${v.nota}"`, 9, pageW-marginL-marginR-30);
-                notaLines.forEach(nl=>{ checkBreak(11); doc.text(nl, marginL+22, y); y+=11; });
-              }
-            });
-            doc.setFontSize(10); doc.setTextColor(28,43,57);
-          }
-          if(sec.key==='prospeccion'){
-            const zlinePdf = zonaValidationLine(e);
-            if(zlinePdf){
-              const rgbPdf = zlinePdf.level==='critical'?[179,38,30]:zlinePdf.level==='warn'?[138,90,0]:[47,122,77];
-              const iconPdf = zlinePdf.level==='critical'?'[!!]':zlinePdf.level==='warn'?'[!]':'[OK]';
-              doc.setFontSize(9);
-              doc.setTextColor(...rgbPdf);
-              checkBreak(11);
-              const manualTagPdf = zlinePdf.hasManual ? ' [incluye manual]' : '';
-              const zLines = wrapText(`${iconPdf} ${zlinePdf.text}${manualTagPdf}`, 9, pageW-marginL-marginR-18);
-              zLines.forEach(l=>{ checkBreak(11); doc.text(l, marginL+16, y); y+=11; });
-              if(zlinePdf.mapUrl){
-                checkBreak(11);
-                doc.setTextColor(44,74,114);
-                doc.textWithLink('  Ver ruta inicio-fin en el mapa', marginL+16, y, {url: zlinePdf.mapUrl});
-                y += 11;
-              }
-              doc.setFontSize(10); doc.setTextColor(28,43,57);
-            }
-          }
-          if(latestEvPdf && latestEvPdf.photo){
-            checkBreak(40);
-            try{ doc.addImage(latestEvPdf.photo, 'JPEG', marginL+16, y, 32, 32); }catch(err){ console.error(err); }
-            y += 38;
-          }
-          y += 5;
-        });
-      }
-      if(sec.key==='prospeccion' && !isHistoricalView()){
-        const zRows = computeZonaWeekSummary();
-        if(zRows.length){
-          checkBreak(28);
-          pill(marginL, y, pageW-marginL-marginR, 20, [109,74,163], 5);
-          doc.setTextColor(255,255,255); doc.setFont(undefined,'bold'); doc.setFontSize(9.5);
-          doc.text('RESUMEN DE CAMBACEO DE LA SEMANA', marginL+10, y+14);
-          y += 20 + 8;
-          doc.setFont(undefined,'normal'); doc.setTextColor(28,43,57);
-          doc.setFontSize(8); doc.setFont(undefined,'italic'); doc.setTextColor(90,100,110);
-          checkBreak(10); doc.text('Distancia en línea recta — referencia, no veredicto.', marginL+10, y); y+=12;
-          doc.setFont(undefined,'normal'); doc.setFontSize(10); doc.setTextColor(28,43,57);
-          zRows.forEach(r=>{
-            checkBreak(11);
-            const parts = [];
-            if(r.elapsedMin!=null) parts.push(`${r.elapsedMin} min`);
-            if(r.dist!=null) parts.push(`${Math.round(r.dist)} m`);
-            const line = `${r.name} — ${fmtDate(r.date)} — ${parts.join(' · ')}${r.hasManual?' [incluye manual]':''}`;
-            const rgbRow = r.level==='critical'?[179,38,30]:r.level==='warn'?[138,90,0]:[47,122,77];
-            const iconRow = r.level==='critical'?'[!!]':r.level==='warn'?'[!]':'[OK]';
-            doc.setFontSize(9); doc.setTextColor(...rgbRow);
-            doc.text(`${iconRow} ${line}`, marginL+10, y); y+=11;
-            if(r.mapUrl){
-              checkBreak(11);
-              doc.setTextColor(44,74,114);
-              doc.textWithLink('     Ver ruta en el mapa', marginL+10, y, {url:r.mapUrl});
-              y+=11;
-            }
-            doc.setTextColor(28,43,57); doc.setFontSize(10);
-          });
-          y += 8;
-        }
-      }
-      y+=8;
+    h2('Requiere tu atencion');
+    if(!M.att.length){ doc.setFontSize(9.5); mute(); doc.text('Nada urgente por ahora.', mL+4, y); y+=14; }
+    M.att.forEach(a=>{
+      const ls = wrap(clean(a.txt),9.5,W-20); br(ls.length*11+4);
+      doc.setFillColor(...(a.lvl==='red'?[179,38,30]:[201,127,43])); doc.circle(mL+6,y-3,3,'F');
+      ink(); doc.setFontSize(9.5); ls.forEach(l=>{ doc.text(l,mL+16,y); y+=11; }); y+=3;
     });
 
-    // ---------- Línea de tiempo de la semana ----------
-    // Todo lo ya capturado (visitas con nota + inicio/fin de zona), en orden cronológico,
-    // agrupado por día — para revisar de un vistazo qué hizo el asesor y detectar huecos
-    // largos o cruces de horario. No aplica en vista histórica (esa es de un solo día).
-    if(!isHistoricalView()){
-      const timeline = computeWeekTimeline();
-      if(timeline.length){
-        checkBreak(28);
-        pill(marginL, y, pageW-marginL-marginR, 20, [28,43,57], 5);
-        doc.setTextColor(255,255,255); doc.setFont(undefined,'bold'); doc.setFontSize(9.5);
-        doc.text('LÍNEA DE TIEMPO DE LA SEMANA', marginL+10, y+14);
-        y += 20 + 8;
-        doc.setFont(undefined,'italic'); doc.setFontSize(8); doc.setTextColor(90,100,110);
-        checkBreak(10); doc.text('Armada con las visitas y el inicio/fin de zona ya capturados — no pide nada adicional.', marginL+10, y); y+=14;
-        if(timeline.some(ev=>ev.legacyNoNote)){
-          wrapText('"Sin nota registrada, versión anterior" = visita de antes de que la nota fuera obligatoria; no es que el asesor no dijera nada.', 8, pageW-marginL-marginR-20)
-            .forEach(l=>{ checkBreak(10); doc.text(l, marginL+10, y); y+=11; });
-          y+=3;
-        }
-        doc.setFont(undefined,'normal'); doc.setTextColor(28,43,57);
-        let lastDate = null;
-        timeline.forEach(ev=>{
-          if(ev.date!==lastDate){
-            lastDate = ev.date;
-            checkBreak(18);
-            y += 4;
-            doc.setFont(undefined,'bold'); doc.setFontSize(9.5); doc.setTextColor(28,43,57);
-            doc.text(fmtDateWithDay(ev.date), marginL+10, y); y += 12;
-            doc.setFont(undefined,'normal');
-          }
-          if(ev.gapBefore){
-            checkBreak(11);
-            doc.setFontSize(8.5); doc.setTextColor(138,90,0);
-            doc.text(`    [!] hueco de ${fmtDurationMin(ev.gapBefore)} sin registrar nada`, marginL+10, y); y+=11;
-          }
-          checkBreak(11);
-          doc.setFontSize(9);
-          if(ev.legacyNoNote){ doc.setFont(undefined,'italic'); doc.setTextColor(120,120,120); }
-          else { doc.setFont(undefined,'normal'); doc.setTextColor(28,43,57); }
-          const label = ev.kind==='visita' ? `${ev.sectionLabel} — ${ev.name}` : `Zona — ${ev.name}`;
-          const notaTxt = ev.legacyNoNote ? 'sin nota registrada, versión anterior' : ev.nota;
-          const lines = wrapText(`${ev.time||'?'}  ${label}: ${notaTxt}`, 9, pageW-marginL-marginR-20);
-          lines.forEach(l=>{ checkBreak(11); doc.text(l, marginL+10, y); y+=11; });
-          doc.setFont(undefined,'normal'); doc.setTextColor(28,43,57);
-          if(ev.overlapZona){
-            checkBreak(11);
-            doc.setFont(undefined,'bold'); doc.setFontSize(8.5); doc.setTextColor(179,38,30);
-            doc.text(`    [!!] registrada durante promoción de zona "${ev.overlapZona}" (en curso)`, marginL+10, y); y+=11;
-            doc.setFont(undefined,'normal'); doc.setTextColor(28,43,57); doc.setFontSize(9);
-          }
-        });
-        y += 8;
-      }
-    }
+    h2('Actividad por dia');
+    br(16+M.days.length*14);
+    doc.setFont(undefined,'bold'); doc.setFontSize(8); mute();
+    [['Gestiones',300],['Visitas',390],['Cierres',470]].forEach(([t,x])=>doc.text(t.toUpperCase(),mL+x,y,{align:'center'})); y+=12;
+    doc.setFont(undefined,'normal'); doc.setFontSize(9.5); ink();
+    M.days.forEach(d=>{
+      doc.text(clean(fmtDateWithDay(d.date)), mL, y);
+      doc.text(String(d.gestiones), mL+300, y, {align:'center'}); doc.text(String(d.visitas), mL+390, y, {align:'center'}); doc.text(String(d.cierres), mL+470, y, {align:'center'});
+      doc.setDrawColor(235,237,232); doc.line(mL,y+4,pageW-mR,y+4); y+=14;
+    });
 
-    // ---------- Resumen final (cajas) ----------
-    checkBreak(90);
-    doc.setDrawColor(28,43,57); doc.setLineWidth(1.2); doc.line(marginL,y,pageW-marginR,y); y+=20;
-    function statBoxes(items, yy){
-      const gap = 8, bw = (pageW-marginL-marginR-gap*(items.length-1))/items.length;
-      items.forEach((it,idx)=>{
-        const bx = marginL + idx*(bw+gap);
-        doc.setDrawColor(218,221,214); doc.setLineWidth(0.8);
-        doc.roundedRect(bx, yy, bw, 40, 5, 5, 'S');
-        doc.setFont(undefined,'bold'); doc.setFontSize(14); doc.setTextColor(28,43,57);
-        doc.text(it.n, bx+bw/2, yy+20, {align:'center'});
-        doc.setFont(undefined,'normal'); doc.setFontSize(7.5); doc.setTextColor(90,100,110);
-        doc.text(it.l.toUpperCase(), bx+bw/2, yy+32, {align:'center'});
+    // Bitacora por dia
+    const evLines = (x)=>{ const t = repEventText(x); return {main:clean(t.main), sub:clean(t.sub)}; };
+    function dayDetail(d){
+      br(40);
+      doc.setFont(undefined,'bold'); doc.setFontSize(10.5); ink(); doc.text(clean(fmtDateWithDay(d.date)), mL, y);
+      doc.setFont(undefined,'normal'); doc.setFontSize(8.5); mute(); doc.text(clean(repDayLine(d)), pageW-mR, y, {align:'right'}); y+=6;
+      doc.setDrawColor(28,43,57); doc.setLineWidth(.8); doc.line(mL,y,pageW-mR,y); y+=12;
+      if(!d.events.length){ doc.setFontSize(9); mute(); doc.text('Sin movimientos registrados.', mL+6, y); y+=14; return; }
+      d.events.forEach(x=>{
+        const col = hex((REP_HEX[x.k]||['#eee','#333','#888'])[2]), soft = hex((REP_HEX[x.k]||['#eee','#333','#888'])[0]), dk = hex((REP_HEX[x.k]||['#eee','#333','#888'])[1]);
+        const t = evLines(x), mainL = wrap(t.main,9,W-96), subL = t.sub ? wrap(t.sub,8.5,W-96) : [];
+        const photoH = (x.photo ? 52 : 0);
+        br(mainL.length*11 + subL.length*10 + photoH + (x.gapBefore?12:0) + (x.overlap?11:0) + 8);
+        if(x.gapBefore){ doc.setFontSize(8); doc.setTextColor(138,90,0); doc.text(`[!] hueco de ${fmtDurationMin(x.gapBefore)} sin registrar nada`, mL+52, y); y+=11; }
+        doc.setFillColor(...col); doc.circle(mL+6,y-3,2.6,'F');
+        doc.setFont(undefined,'normal'); doc.setFontSize(8); mute(); doc.text(x.m>=0 && x.m!=null ? repHM(x.m) : "", mL+14, y);
+        const tag = REP_TAG[x.k]||''; doc.setFont(undefined,'bold'); doc.setFontSize(7);
+        const tw = doc.getTextWidth(tag)+8; fill(mL+44,y-8,tw,11,soft,5); doc.setTextColor(...dk); doc.text(tag, mL+48, y);
+        doc.setFont(undefined,'normal'); doc.setFontSize(9); ink();
+        mainL.forEach((l,i)=>{ doc.text(l, mL+52+(i===0?tw+2:0), y); y+=11; });
+        if(x.lat!=null && x.lng!=null){ y-=11; doc.setFontSize(8); doc.setTextColor(44,74,114); doc.textWithLink('mapa', pageW-mR-20, y, {url:`https://www.google.com/maps?q=${x.lat},${x.lng}`}); y+=11; }
+        if(subL.length){ doc.setFontSize(8.5); mute(); subL.forEach(l=>{ doc.text(l, mL+52, y); y+=10; }); }
+        if(x.overlap){ doc.setFontSize(8); doc.setTextColor(179,38,30); doc.text(`[!!] registrada durante promocion de zona "${clean(x.overlap)}"`, mL+52, y); y+=11; }
+        if(x.photo){ try{ doc.addImage(x.photo,'JPEG',mL+52,y-2,64,48); y+=52; }catch(e){} }
+        y+=3;
       });
+      y+=8;
     }
-    statBoxes([
-      {n:`${done}/${total}`, l:'Trabajadas'},
-      {n:`${total-done}`, l:'Pendientes'},
-      {n:`${total?Math.round(done/total*100):0}%`, l:'Avance'},
-    ], y);
-    y += 50;
-    checkBreak(50);
-    statBoxes([
-      {n:`${weeklyGoals.prospectos}/10`, l:'Prospectos semana'},
-      {n:`${weeklyGoals.desembolsosNuevos}/2`, l:'Desembolsos nuevos'},
-      {n:`${weeklyGoals.renovDone}/${weeklyGoals.renovTotal}`, l:'Renovaciones'},
-      {n:`${weekApprovals.count}/${weekApprovals.goal}`, l:'Approvals semana'},
-    ], y);
+    function dayShort(d){
+      br(14); doc.setFont(undefined,'bold'); doc.setFontSize(9); ink(); doc.text(clean(fmtDateWithDay(d.date)), mL, y);
+      doc.setFont(undefined,'normal'); mute(); doc.text(clean(repDayLine(d)), mL+150, y); y+=13;
+    }
+    doc.addPage(); y=40;
+    h2(full ? 'Bitacora de la semana' : 'Bitacora de hoy');
+    if(full){ M.days.forEach(dayDetail); }
+    else {
+      dayDetail(M.days[M.days.length-1]);
+      if(M.days.length>1){ h2('Dias anteriores (version corta)'); M.days.slice(0,-1).reverse().forEach(dayShort); }
+    }
 
+    // Estado de las cuentas
+    h2('Estado de las cuentas');
+    SECTIONS.forEach(sec=>{
+      const list = entriesForReport(sec); if(!list.length) return;
+      const hx = REP_HEX[sec.key]; br(30);
+      fill(mL,y-9,W,14,hex(hx[0]),4); doc.setFont(undefined,'bold'); doc.setFontSize(9); doc.setTextColor(...hex(hx[1]));
+      doc.text(clean(`${sec.idx} ${sec.title} - ${list.filter(e=>isDone(sec,e)).length}/${list.length}`), mL+6, y+1); y+=16;
+      list.forEach(e=>{
+        const r = repStateLine(sec,e);
+        const ls = wrap(clean(`${r.name} - ${r.label}${r.extra}`),9,W-12), cl = r.comment ? wrap(clean(r.comment),8.5,W-24) : [];
+        br(ls.length*11+cl.length*10+4);
+        doc.setFont(undefined,'normal'); doc.setFontSize(9); ink(); ls.forEach(l=>{ doc.text(l,mL+6,y); y+=11; });
+        doc.setFontSize(8.5); mute(); cl.forEach(l=>{ doc.text(l,mL+14,y); y+=10; }); y+=2;
+      });
+      y+=4;
+    });
+    // pie con paginacion
+    const n = doc.getNumberOfPages();
+    for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFont(undefined,'normal'); doc.setFontSize(7.5); mute(); doc.text(`${APP_VERSION}  ·  pagina ${i} de ${n}`, pageW/2, pageH-22, {align:'center'}); }
+
+    try{ lsSet('agenda:pdfLast', todayStr()); }catch(e){}
     const [yy,mm,dd] = fechaInput.value.split('-');
     const nombre = (state.asesor||'Asesor').trim().replace(/[\\/:*?"<>|]/g,'');
     doc.save(`AD ${nombre} ${dd}${mm}.pdf`);
@@ -3137,7 +3013,7 @@
 })();
 </script>
 
-<!-- ===== Modo demostración (v3.20.0): datos de muestra protegidos con clave. Toca 5 veces la versión del pie de página. ===== -->
+<!-- ===== Modo demostración (v3.21.0): datos de muestra protegidos con clave. Toca 5 veces la versión del pie de página. ===== -->
 <script>
 (function(){
   const HASH='550335ba', BK='demo:backup';
